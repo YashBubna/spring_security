@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Home</title>
+</head>
+<body>
+<h1>Welcome to the Library Management System!</h1>
+<p>This is the home page. Explore our public catalog or log in to access more features.</p>
+
+<div sec:authorize="isAuthenticated()">
+    <p>You are logged in as: <strong sec:authentication="name"></strong></p>
+    <p>Your roles: <span sec:authentication="principal.authorities"></span></p>
+    <form th:action="@{/logout}" method="post">
+        <input type="submit" value="Logout"/>
+    </form>
+    <hr>
+</div>
+
+<ul>
+    <li><a th:href="@{/about}">About Us</a></li>
+    <li><a th:href="@{/books/public}">Public Book Catalog</a></li>
+    <li sec:authorize="!isAuthenticated()"><a th:href="@{/login}">Login</a></li>
+    <li sec:authorize="hasRole('STUDENT')"><a th:href="@{/books}">View Full Book Catalog</a></li>
+    <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/admin/users}">Admin - View Users</a></li>
+</ul>
+
+</body>
+</html>

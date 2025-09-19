@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Full Book Catalog</title>
+</head>
+<body>
+<h1>Full Book Catalog</h1>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>ISBN</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="book : ${books}">
+        <td th:text="${book.id}">ID</td>
+        <td th:text="${book.title}">Title</td>
+        <td th:text="${book.author}">Author</td>
+        <td th:text="${book.isbn}">ISBN</td>
+        <td th:text="${book.available ? 'Available' : 'Reserved'}">Status</td>
+        <td>
+            <div sec:authorize="hasRole('STUDENT')">
+                <form th:if="${book.available}" th:action="@{/books/{id}/reserve(id=${book.id})}" method="post">
+                    <input type="submit" value="Reserve"/>
+                </form>
+            </div>
+            <div sec:authorize="hasRole('LIBRARIAN')">
+            </div>
+            <div sec:authorize="hasRole('ADMIN')">
+                <form th:action="@{/books/{id}(id=${book.id})}" method="post">
+                    <input type="hidden" name="_method" value="delete"/>
+                    <input type="submit" value="Delete"/>
+                </form>
+            </div>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<br>
+<a th:href="@{/}">Back to Home</a>
+</body>
+</html>
